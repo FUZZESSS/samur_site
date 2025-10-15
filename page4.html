@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentorship Programs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Unbounded', sans-serif;
+      background: radial-gradient(circle at center, #bc8484, #000000);
+      color: #f0b247;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .background-image,
+    .background-samurai {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .background-image {
+      background: url("/back.jpg") no-repeat center center;
+      background-size: cover;
+      opacity: 0.1;
+    }
+
+    .background-samurai {
+      background: url("/samurai-bg.png") no-repeat center center;
+      background-size: cover;
+      opacity: 0.08;
+      filter: grayscale(100%) blur(1.5px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      padding: 50px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .package {
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid #f0b247;
+      border-radius: 20px;
+      padding: 25px;
+      margin: 20px 0;
+      text-align: left;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .package:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(240, 178, 71, 0.7);
+    }
+
+    .package h2 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      color: #00ff99;
+    }
+
+    .package h3 {
+      margin: 10px 0;
+      font-size: 1.4rem;
+      color: #f0b247;
+    }
+
+    .package ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .package ul li {
+      margin: 8px 0;
+      font-size: 1rem;
+    }
+
+    .contact {
+      margin-top: 40px;
+      font-size: 1.1rem;
+    }
+
+    .contact a {
+      color: #c85959;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .buy-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #000;
+      background-color: #f0b247;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .buy-button:hover {
+      background-color: #c85959;
+      color: #000;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .lang-switcher {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .lang-switcher button {
+      background-color: #f0b247;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      color: #000;
+    }
+
+    .lang-switcher button.active,
+    .lang-switcher button:hover {
+      background-color: #c85959;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="background-image"></div>
+  <div class="background-samurai"></div>
+
+  <div class="container">
+    <div class="lang-switcher">
+      <button id="btn-en" class="active">EN</button>
+      <button id="btn-ru">RU</button>
+    </div>
+
+    <h1>METHODS / PRICE</h1>
+
+    <!-- Новички EN -->
+    <div class="package lang-en">
+      <h2>💎 For Beginners (limit up to $250)</h2>
+      <h3>💠 DNA Mentorship — 200€</h3>
+      <ul>
+        <li>✅ Stores: branded clothing, jewelry, perfumes, sports nutrition</li>
+        <li>✅ Methods: DNA, EB, PEB</li>
+        <li>✅ Contacts: buyers, carriers, drop services, call services, manuals, tech support chat examples</li>
+        <li>✅ Access to a private chat with the team and other students</li>
+        <li>🟢 Guidance to first referrals through practical calls</li>
+      </ul>
+    </div>
+    <!-- Новички RU -->
+    <div class="package lang-ru hidden">
+      <h2>💎 Для новичков (лимит до 250$)</h2>
+      <h3>💠 DNA Mentorship — 200€</h3>
+      <ul>
+        <li>✅ Магазины: брендовая одежда, ювелирка, парфюмерия, спортивное питание</li>
+        <li>✅ Способы: DNA, EB, PEB</li>
+        <li>✅ Контакты: скупщики, перевозчики, дроп-сервисы, прозвон-сервисы, мануалы, примеры чатов с техподдержкой</li>
+        <li>✅ Доступ в закрытый чат с командой и другими учениками</li>
+        <li>🟢 Веду до первых рефов через практические звонки</li>
+      </ul>
+    </div>
+
+    <!-- Стандарт EN -->
+    <div class="package lang-en">
+      <h2>💎 Standard (limit up to $1000)</h2>
+      <h3>💠 Boxing Mentorship — 350€</h3>
+      <ul>
+        <li>✅ Stores: luxury brands and other clothing + DNA community</li>
+        <li>✅ Methods: FTID, LIT, RTS, ROS, ROD</li>
+        <li>✅ Contacts: boxers, call services, designers, customs officers, log/account sellers + all contacts from previous package</li>
+        <li>✅ Access to a private chat with the team and students</li>
+        <li>🟢 Practical call lessons, help until first referrals</li>
+      </ul>
+    </div>
+    <!-- Стандарт RU -->
+    <div class="package lang-ru hidden">
+      <h2>💎 Стандарт (лимит до 1000$)</h2>
+      <h3>💠 Boxing Mentorship — 350€</h3>
+      <ul>
+        <li>✅ Магазины: люксовые бренды и другая одежда + комьюнити DNA</li>
+        <li>✅ Способы: FTID, LIT, RTS, ROS, ROD</li>
+        <li>✅ Контакты: боксеры, прозвон-сервисы, отрисовщики, таможенники, продавцы логов/аккаунтов + все контакты из предыдущего варианта</li>
+        <li>✅ Доступ в закрытый чат с командой и учениками</li>
+        <li>🟢 Практические уроки по звонкам, помощь до первых рефов</li>
+      </ul>
+    </div>
+
+    <!-- Продвинутый EN -->
+    <div class="package lang-en">
+      <h2>💎 Advanced (limit up to 2–3k€)</h2>
+      <h3>💠 Amazon Mentorship — 799€</h3>
+      <ul>
+        <li>✅ All materials, contacts, and referral technique details</li>
+        <li>✅ Separate community for technical mentorship + access to all DNA and boxing chats</li>
+        <li>🟢 Training through practical calls, support from first steps to referrals</li>
+      </ul>
+    </div>
+    <!-- Продвинутый RU -->
+    <div class="package lang-ru hidden">
+      <h2>💎 Продвинутый (лимит до 2–3к€)</h2>
+      <h3>💠 Amazon Mentorship — 799€</h3>
+      <ul>
+        <li>✅ Все материалы, контакты и тонкости реф-техники</li>
+        <li>✅ Отдельное комьюнити для технического менторства + доступ ко всем чатам по DNA и боксу</li>
+        <li>🟢 Обучение через практические звонки, поддержка от первых шагов до рефов</li>
+      </ul>
+    </div>
+
+    <div class="contact">
+      <br>
+      💬 The admin will help you choose the best option within your budget and explain how to get started.
+    </div>
+    <a href="https://t.me/samurai_adminn" class="buy-button" target="_blank" rel="noopener noreferrer">Message here to make a purchase</a>
+  </div>
+
+  <script>
+    const btnEn = document.getElementById('btn-en');
+    const btnRu = document.getElementById('btn-ru');
+    const enBlocks = document.querySelectorAll('.lang-en');
+    const ruBlocks = document.querySelectorAll('.lang-ru');
+
+    btnEn.addEventListener('click', () => {
+      enBlocks.forEach(el => el.classList.remove('hidden'));
+      ruBlocks.forEach(el => el.classList.add('hidden'));
+      btnEn.classList.add('active');
+      btnRu.classList.remove('active');
+    });
+
+    btnRu.addEventListener('click', () => {
+      enBlocks.forEach(el => el.classList.add('hidden'));
+      ruBlocks.forEach(el => el.classList.remove('hidden'));
+      btnRu.classList.add('active');
+      btnEn.classList.remove('active');
+    });
+  </script>
+</body>
+</html>

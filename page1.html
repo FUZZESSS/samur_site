@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samurai Page</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Unbounded&display=swap');
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+        background: radial-gradient(circle at center, #bc8484, #000000);
+        font-family: "Unbounded", sans-serif;
+        color: #f0b247;
+        text-align: center;
+      }
+
+      .background-image,
+      .background-samurai {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .background-image {
+        background: url("/back.jpg") no-repeat center center;
+        background-size: cover;
+        opacity: 0.1;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .background-samurai {
+        background: url("/samurai-bg.png") no-repeat center center;
+        background-size: cover;
+        opacity: 0.08;
+        z-index: 0;
+        pointer-events: none;
+        filter: grayscale(100%) blur(1.5px);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        padding: 3rem 1rem 4rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 2rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #f0b247;
+        text-shadow: 0 0 6px rgba(240, 178, 71, 0.8);
+      }
+
+      .services {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .service-block {
+        background: rgba(240, 178, 71, 0.15);
+        border: 2px solid #f0b247;
+        border-radius: 15px;
+        padding: 2rem 2.5rem;
+        width: 260px;
+        box-shadow: 0 0 10px rgba(240, 178, 71, 0.4);
+        color: #f0b247;
+        font-weight: 600;
+        font-size: 1.2rem;
+        cursor: default;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .service-block:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(240, 178, 71, 0.8);
+      }
+
+      .service-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .service-list {
+        text-align: left;
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+        font-size: 1rem;
+        line-height: 1.4;
+      }
+
+      .service-list li {
+        margin-bottom: 0.3rem;
+      }
+
+      .service-button {
+        background: #f0b247;
+        color: #000;
+        border: none;
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+      }
+
+      .service-button:hover {
+        background: #d19c2a;
+      }
+
+      .contact {
+        font-size: 1.3rem;
+        color: #f0b247;
+        text-shadow: 0 0 6px rgba(240, 178, 71, 0.8);
+      }
+
+      .contact a {
+        color: #f0b247;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .contact a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-image"></div>
+    <div class="background-samurai"></div>
+    <main>
+      <div style="margin-bottom: 1rem;">
+        <button id="lang-en" class="service-button" style="margin-right: 0.5rem;">English</button>
+        <button id="lang-ru" class="service-button">Русский</button>
+      </div>
+      <h1>RENDERINGS</h1>
+      <div class="services">
+        <div class="service-block">
+          <div class="service-title">Perfumes</div>
+          <ul class="service-list">
+            <li>Creation of unique fragrances based on modern technologies</li>
+            <li>Exclusive scents for different occasions</li>
+          </ul>
+          <a class="service-button" href="https://t.me/samurai_rendering" target="_blank" rel="noopener noreferrer">More details</a>
+        </div>
+        <div class="service-block">
+          <div class="service-title">Technology</div>
+          <ul class="service-list">
+            <li>Development of technical solutions and innovative approaches</li>
+            <li>Modern technologies to increase efficiency</li>
+          </ul>
+          <a class="service-button" href="https://t.me/samurai_rendering" target="_blank" rel="noopener noreferrer">More details</a>
+        </div>
+        <div class="service-block">
+          <div class="service-title">Documents</div>
+          <ul class="service-list">
+            <li>Preparation and processing of important documents</li>
+            <li>Professional formatting and document setup</li>
+          </ul>
+          <a class="service-button" href="https://t.me/samurai_rendering" target="_blank" rel="noopener noreferrer">More details</a>
+        </div>
+      </div>
+      <div class="contact">
+
+      </div>
+    </main>
+    <script>
+      const translations = {
+        en: {
+          title: "RENDERINGS",
+          perfumes: "Perfumes",
+          perfumesList: [
+            "Creation of unique fragrances based on modern technologies",
+            "Exclusive scents for different occasions"
+          ],
+          technology: "Technology",
+          technologyList: [
+            "Development of technical solutions and innovative approaches",
+            "Modern technologies to increase efficiency"
+          ],
+          documents: "Documents",
+          documentsList: [
+            "Preparation and processing of important documents",
+            "Professional formatting and document setup"
+          ],
+          more: "More details"
+        },
+        ru: {
+          title: "ОТРИСОВКИ",
+          perfumes: "Духи",
+          perfumesList: [
+            "Создание уникальных ароматов на основе современных технологий",
+            "Уникальные ароматы для разных случаев"
+          ],
+          technology: "Техника",
+          technologyList: [
+            "Разработка технических решений и инновационных подходов",
+            "Современные технологии для повышения эффективности"
+          ],
+          documents: "Документы",
+          documentsList: [
+            "Подготовка и оформление важных документов",
+            "Профессиональное оформление и подготовка документов"
+          ],
+          more: "Подробнее"
+        }
+      };
+
+      function setLanguage(lang) {
+        const t = translations[lang];
+        document.querySelector("h1").textContent = t.title;
+        const blocks = document.querySelectorAll(".service-block");
+
+        blocks[0].querySelector(".service-title").textContent = t.perfumes;
+        blocks[0].querySelectorAll(".service-list li")[0].textContent = t.perfumesList[0];
+        blocks[0].querySelectorAll(".service-list li")[1].textContent = t.perfumesList[1];
+        blocks[0].querySelector(".service-button").textContent = t.more;
+
+        blocks[1].querySelector(".service-title").textContent = t.technology;
+        blocks[1].querySelectorAll(".service-list li")[0].textContent = t.technologyList[0];
+        blocks[1].querySelectorAll(".service-list li")[1].textContent = t.technologyList[1];
+        blocks[1].querySelector(".service-button").textContent = t.more;
+
+        blocks[2].querySelector(".service-title").textContent = t.documents;
+        blocks[2].querySelectorAll(".service-list li")[0].textContent = t.documentsList[0];
+        blocks[2].querySelectorAll(".service-list li")[1].textContent = t.documentsList[1];
+        blocks[2].querySelector(".service-button").textContent = t.more;
+      }
+
+      document.getElementById("lang-en").addEventListener("click", () => setLanguage("en"));
+      document.getElementById("lang-ru").addEventListener("click", () => setLanguage("ru"));
+    </script>
+  </body>
+</html>

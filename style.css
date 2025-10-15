@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  background: radial-gradient(circle at center, #e0d2d2, #a49090);
+  color: #f0b247;
+  text-align: center;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.logo {
+  max-width: 300px;
+  margin: 0 auto 30px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #ffbb55;
+  text-shadow: 2px 2px 5px #000;
+}
+
+.subtitle {
+  color: #ff4444;
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.features {
+  text-align: left;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  color: #ffe7c2;
+}
+
+.features li {
+  margin-bottom: 10px;
+}
+
+.cta {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-top: 20px;
+}
+
+.telegram-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 24px;
+  background-color: #ff4444;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.telegram-link:hover {
+  background-color: #cc2222;
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #884444;
+}

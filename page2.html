@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reship Service | SAMURAI</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap');
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: 'Unbounded', sans-serif;
+        background: radial-gradient(circle at center, #bc8484, #000000);
+        color: #f0b247;
+        overflow-x: hidden;
+      }
+
+      .background-image,
+      .background-samurai {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .background-image {
+        background: url("/back.jpg") no-repeat center center / cover;
+        opacity: 0.1;
+      }
+
+      .background-samurai {
+        background: url("/samurai-bg.png") no-repeat center center / cover;
+        opacity: 0.08;
+        filter: grayscale(100%) blur(1.5px);
+      }
+
+      .container {
+        position: relative;
+        max-width: 900px;
+        margin: 80px auto 60px;
+        background: rgba(0, 0, 0, 0.45);
+        border-radius: 20px;
+        padding: 40px 50px;
+        box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+        z-index: 1;
+      }
+
+      h1 {
+        font-size: 3rem;
+        color: #ff4444;
+        margin-bottom: 10px;
+        text-align: center;
+        letter-spacing: 2px;
+      }
+
+      .subtitle {
+        text-align: center;
+        font-size: 1.25rem;
+        color: #f5d38a;
+        margin-bottom: 40px;
+        font-weight: 600;
+      }
+
+      .section {
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 14px;
+        padding: 25px 30px;
+        margin-bottom: 30px;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        cursor: default;
+      }
+
+      .section:hover {
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 15px 5px rgba(255, 68, 68, 0.4);
+      }
+
+      .section strong {
+        color: #ff4444;
+      }
+
+      .section p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin: 8px 0;
+      }
+
+      .items-list, .geo-list p, .price-list p {
+        margin-left: 20px;
+      }
+
+      .items-list p {
+        margin-bottom: 6px;
+      }
+
+      .button-container {
+        text-align: center;
+        margin-top: 50px;
+      }
+
+      .btn-telegram {
+        display: inline-block;
+        background: #ff2222;
+        color: #fff;
+        padding: 16px 38px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-decoration: none;
+        box-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        user-select: none;
+      }
+
+      .btn-telegram:hover,
+      .btn-telegram:focus {
+        background: #cc0000;
+        box-shadow: 0 0 30px 8px rgba(255, 0, 0, 0.85);
+        transform: translateY(-4px);
+        outline: none;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          margin: 40px 20px 40px;
+          padding: 30px 25px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+          margin-bottom: 30px;
+        }
+
+        .section p {
+          font-size: 1rem;
+        }
+
+        .btn-telegram {
+          padding: 14px 28px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-image"></div>
+    <div class="background-samurai"></div>
+
+    <main class="container" role="main" aria-label="Reship Service Information">
+      <h1>Reship Service</h1>
+      <p class="subtitle">🇪🇺➡️🇺🇦 Fast delivery of parcels from Europe to Ukraine without customs fees!</p>
+
+      <section class="section" aria-labelledby="what-deliver">
+        <p>📦 Send your package to us, and within <strong>7 days</strong> it will be at your home in Ukraine!<br />No customs clearance and no hassle ✅</p>
+      </section>
+        <!-- Start: Per-country pricing blocks -->
+        <section class="section" style="margin-top: 20px;" aria-labelledby="pricing-germany">
+          <h2 id="pricing-germany" style="display:none;">Germany Pricing</h2>
+          <p><strong>🇩🇪 Germany:</strong></p>
+          <div class="price-list" aria-label="Germany pricing">
+            <p>👕 Clothes — <strong>$50</strong> per package + shipping</p>
+            <p>💻 Electronics — <strong>$80</strong> per package + shipping</p>
+          </div>
+        </section>
+        <section class="section" style="margin-top: 10px;" aria-labelledby="pricing-uk">
+          <h2 id="pricing-uk" style="display:none;">United Kingdom Pricing</h2>
+          <p><strong>🇬🇧 United Kingdom:</strong></p>
+          <div class="price-list" aria-label="UK pricing">
+            <p>👕 Clothes — <strong>$70</strong> per package + shipping</p>
+            <p>💻 Electronics — <strong>$90</strong> per package + shipping</p>
+          </div>
+        </section>
+        <section class="section" style="margin-top: 10px;" aria-labelledby="pricing-italy">
+          <h2 id="pricing-italy" style="display:none;">Italy Pricing</h2>
+          <p><strong>🇮🇹 Italy:</strong></p>
+          <div class="price-list" aria-label="Italy pricing">
+            <p>👕 Clothes — <strong>$40</strong> per package + shipping</p>
+            <p>💻 Electronics — <strong>$70</strong> per package + shipping</p>
+          </div>
+        </section>
+        <section class="section" style="margin-top: 10px;" aria-labelledby="pricing-poland">
+          <h2 id="pricing-poland" style="display:none;">Poland Pricing</h2>
+          <p><strong>🇵🇱 Poland:</strong></p>
+          <div class="price-list" aria-label="Poland pricing">
+            <p>👕 Clothes — <strong>$45</strong> per package + shipping</p>
+            <p>💻 Electronics — <strong>$75</strong> per package + shipping</p>
+          </div>
+        </section>
+        <section class="section" style="margin-top: 10px;" aria-labelledby="pricing-belgium">
+          <h2 id="pricing-belgium" style="display:none;">Belgium Pricing</h2>
+          <p><strong>🇧🇪 Belgium:</strong></p>
+          <div class="price-list" aria-label="Belgium pricing">
+            <p>👕 Clothes — <strong>$50</strong> per package + shipping</p>
+            <p>💻 Electronics — <strong>$80</strong> per package + shipping</p>
+          </div>
+        </section>
+        <!-- End: Per-country pricing blocks -->
+      </section>
+
+      <div class="button-container">
+        <a href="https://t.me/samurai_drops" target="_blank" rel="noopener" class="btn-telegram" role="button" aria-label="Contact us on Telegram">Contact us on Telegram</a>
+      </div>
+    </main>
+  </body>
+</html>
